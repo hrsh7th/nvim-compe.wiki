@@ -99,6 +99,8 @@ call compe#source#vim_bridge#register('month', s:source)
 The most simple source can be created by the below example of codes.
 
 ```Lua
+local local Pattern = require'compe.pattern'
+
 local Source = {}
 
 function Source.new()
@@ -106,15 +108,36 @@ function Source.new()
 end
 
 function Source.get_metadata(self)
-  -- similar to vim.
+  return {
+    priority = 10;
+    menu = '[MY CUSTOM SOURCE]';
+  }
 end
 
 function Source.datermine(self, context)
-  -- similar to vim.
+  return {
+    keyword_pattern_offset = Pattern:get_keyword_pattern_offset(context)
+  }
 end
 
 function Source.complete(self, context)
-  -- similar to vim.
+  context.callback({
+    items = {
+      { word = 'January'; };
+      { word = 'February'; };
+      { word = 'March'; };
+      { word = 'April'; };
+      { word = 'May'; };
+      { word = 'June'; };
+      { word = 'July'; };
+      { word = 'August'; };
+      { word = 'September'; };
+      { word = 'October'; };
+      { word = 'November'; };
+      { word = 'December'; };
+    };
+  })
+
 end
 
 -- Register your custom source.
