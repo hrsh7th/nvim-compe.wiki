@@ -9,7 +9,7 @@ The custom source can be written in Vim script or Lua.
 1. The custom source is dictionary.
 2. The custom source must have `get_metadata`, `datermine`, `complete`.
 
-#### `get_metadata`
+##### `get_metadata`
 
 This method should return the source's metadata.
 
@@ -27,7 +27,7 @@ The metadata can have...
   - The items do not sort so the source should sort items manually.
 
 
-#### `datermine`
+##### `datermine`
 
 The `datermine` method should return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }`.
 
@@ -36,7 +36,7 @@ If the `datermine` return an empty object, nvim-compe does not trigger completio
 The `keyword_pattern_offset` means `pum position`.
 In PHP, When the line is `$|`, keyword_pattern_offset should 1.
 
-#### `complete`
+##### `complete`
 
 The `complete` method should complete items and callback it.
 
