@@ -1,50 +1,45 @@
 # Creating a source
 
-nvim-compe provides the custom source register API.
+With `nvim-compe`, creating a custom source is extremely easy and straight forward thanks to `compe#source#vim_bridge#register('source name', dict)` function. All you need to create your new custom source is a `dict` that defines three methods, namely: 
 
-The custom source can be written in Vim script or Lua.
+- `get_metadata`, 
+- `datermine` and 
+- `complete` 
+
+Below is an overview of what is expected from each of those methods
 
 ### Overview
 
-1. The custom source is dictionary.
-2. The custom source must have `get_metadata`, `datermine`, `complete`.
+#### `get_metadata`
 
-##### `get_metadata`
+`get_metadata` must return dict that defines the source's metadata.
 
-This method should return the source's metadata.
+The metadata can have one or all of the following fields ...
 
-The metadata can have...
-
-- dup: 1/0
-  - see `:help complete-items`
-- menu: string
-  - see `:help complete-items`
-- priority: number
-  - This uses nvim-compe's filtering implementation.
-  - The items always sort priority order.
-- sort: boolean
+- `dup`: _1/0_ see `:help complete-items` **TODO explain here?**
+- `menu`: _string_ see `:help complete-items`
+- `priority`: _number_
+  - This field is important for nvim-compe's filtering mechanism, the higher the number the .......... **TODO the higher the number the more priority the source have?**.
+- `sort`: boolean
   - This uses nvim-compe's filtering implementation.
   - The items do not sort so the source should sort items manually.
 
 
-##### `datermine`
+#### `datermine`
 
-The `datermine` method should return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }`.
+`datermine` method must return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }`. **TODO explain more?**
 
-If the `datermine` return an empty object, nvim-compe does not trigger completion.
+If this method doesn't anything, completion will not be triggered.
 
-The `keyword_pattern_offset` means `pum position`.
-In PHP, When the line is `$|`, keyword_pattern_offset should 1.
+The `keyword_pattern_offset` means `pum position`. In PHP, When the line is `$|`, keyword_pattern_offset should 1.
 
-##### `complete`
+#### `complete`
 
 The `complete` method should complete items and callback it.
 
+### Examples 
 
-
-### In Vim script
-
-The most simple source can be created by the below example of codes.
+#### In Vim script
 
 ```VimL
 function! s:get_metadata(...) abort
@@ -94,7 +89,7 @@ call compe#source#vim_bridge#register('month', s:source)
 ```
 
 
-### In Lua
+#### In Lua
 
 The most simple source can be created by the below example of codes.
 
@@ -143,3 +138,9 @@ end
 -- Register your custom source.
 require'compe':register_lua_source('month', Source)
 ```
+
+### Q/A
+
+#### What are use cases where `datermine` should return an empty object?
+
+E.g. in different file type?
