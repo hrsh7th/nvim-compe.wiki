@@ -47,20 +47,14 @@ The `complete` method should complete items and callback it.
 The most simple source can be created by the below example of codes.
 
 ```VimL
-let s:source = {
-  'get_metadata': function('s:get_metadata'),
-  'datermine': function('s:datermine'),
-  'complete': function('s:complete'),
-}
-
-function! s:get_medatada(...) abort
+function! s:get_metadata(...) abort
   return {
   \   'priority': 10,
   \   'menu': '[MY CUSTOM SOURCE]',
   \ }
 endfunction
 
-function! s:determine(context) abort
+function! s:datermine(context) abort
   let l:keyword_pattern_offset = compe#pattern#get_keyword_pattern_offset(a:context)
   if l:keyword_pattern_offset > 0
     return {
@@ -81,7 +75,6 @@ function! s:complete(context) abort
   \     { 'word': 'June' },
   \     { 'word': 'July' },
   \     { 'word': 'August' },
-  \     { 'word': 'August' },
   \     { 'word': 'September' },
   \     { 'word': 'October' },
   \     { 'word': 'November' },
@@ -89,6 +82,12 @@ function! s:complete(context) abort
   \   ]
   \ })
 endfunction
+
+let s:source = {
+\   'get_metadata': function('s:get_metadata'),
+\   'datermine': function('s:datermine'),
+\   'complete': function('s:complete'),
+\ }
 
 " Register your custom source.
 call compe#source#vim_bridge#register('month', s:source)
