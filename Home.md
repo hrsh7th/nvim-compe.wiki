@@ -16,10 +16,11 @@ Below is an overview of what is expected from each of those methods
 
 The metadata can have one or all of the following fields ...
 
-- `dup`: _1/0_ see `:help complete-items` **TODO explain here?**
+- `dup`: _1/0_ see `:help complete-items`
+  - This field is used to specify whether to display other items with the same word.
 - `menu`: _string_ see `:help complete-items`
 - `priority`: _number_
-  - This field is important for nvim-compe's filtering mechanism, the higher the number the .......... **TODO the higher the number the more priority the source have?**.
+  - This field is important for nvim-compe's filtering mechanism, the higher the number for displaying top of pum.
 - `sort`: boolean
   - This uses nvim-compe's filtering implementation.
   - The items do not sort so the source should sort items manually.
@@ -27,7 +28,7 @@ The metadata can have one or all of the following fields ...
 
 #### `datermine`
 
-`datermine` method must return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }`. **TODO explain more?**
+`datermine` method must return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }` (it specify the pum position).
 
 If this method doesn't anything, completion will not be triggered.
 
@@ -141,6 +142,7 @@ require'compe':register_lua_source('month', Source)
 
 ### Q/A
 
-#### What are use cases where `datermine` should return an empty object?
+#### What are the use cases where `datermine`, Should return an empty object?
 
-E.g. in different file type?
+- E.g. in the different file type.
+- E.g. for invalid line.
