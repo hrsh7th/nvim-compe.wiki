@@ -143,6 +143,10 @@ end
 require'compe':register_lua_source('month', Source)
 ```
 
+### Examples:
+
+- https://github.com/tami5/compe-conjure
+
 ### Q/A
 
 #### What are the use cases where `datermine`, Should return an empty object?
