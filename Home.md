@@ -24,6 +24,9 @@ The metadata can have one or all of the following fields ...
 - `sort`: boolean
   - This uses nvim-compe's filtering implementation.
   - The items do not sort so the source should sort items manually.
+- `filetypes`: list
+  - This field is useful for filetype specific sources.
+  - If this field was specified, nvim-compe will completion on only specified filetypes.
 
 
 #### `datermine`
