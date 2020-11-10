@@ -146,6 +146,7 @@ require'compe':register_lua_source('month', Source)
 ### Examples:
 
 - https://github.com/tami5/compe-conjure
+- https://github.com/tami5/vim-iced-compe
 
 ### Q/A
 
