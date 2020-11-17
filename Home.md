@@ -35,7 +35,7 @@ The metadata can have one or all of the following fields ...
 
 If this method doesn't anything, completion will not be triggered.
 
-The `keyword_pattern_offset` means `pum position`. In PHP, When the line is `$|`, keyword_pattern_offset should 1.
+The `keyword_pattern_offset` means `pum position`. In PHP, When the line is `$|`, keyword_pattern_offset should 1 (it means should include `$` as keyword).
 
 #### `complete`
 
