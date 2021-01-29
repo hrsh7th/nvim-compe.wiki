@@ -3,7 +3,7 @@
 With `nvim-compe`, creating a custom source is extremely easy and straight forward thanks to `compe#source#vim_bridge#register('source name', dict)` function. All you need to create your new custom source is a `dict` that defines three methods, namely: 
 
 - `get_metadata`, 
-- `datermine` and 
+- `determine` and 
 - `complete` 
 
 Below is an overview of what is expected from each of those methods
@@ -29,9 +29,9 @@ The metadata can have one or all of the following fields ...
   - If this field was specified, nvim-compe will completion on only specified filetypes.
 
 
-#### `datermine`
+#### `determine`
 
-`datermine` method must return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }` (it specify the pum position).
+`determine` method must return `{ keyword_pattern_offset?: number, trigger_character_offset?: number }` (it specify the pum position).
 
 If this method doesn't anything, completion will not be triggered.
 
@@ -53,7 +53,7 @@ function! s:get_metadata(...) abort
   \ }
 endfunction
 
-function! s:datermine(context) abort
+function! s:determine(context) abort
   let l:keyword_pattern_offset = compe#pattern#get_keyword_pattern_offset(a:context)
   if l:keyword_pattern_offset > 0
     return {
@@ -84,7 +84,7 @@ endfunction
 
 let s:source = {
 \   'get_metadata': function('s:get_metadata'),
-\   'datermine': function('s:datermine'),
+\   'determine': function('s:determine'),
 \   'complete': function('s:complete'),
 \ }
 
@@ -113,7 +113,7 @@ function Source.get_metadata(self)
   }
 end
 
-function Source.datermine(self, context)
+function Source.determine(self, context)
   return {
     keyword_pattern_offset = Pattern:get_keyword_pattern_offset(context)
   }
@@ -147,10 +147,11 @@ require'compe':register_lua_source('month', Source)
 
 - https://github.com/tami5/compe-conjure
 - https://github.com/tami5/vim-iced-compe
+- https://github.com/tamago324/compe-necosyntax
 
 ### Q/A
 
-#### What are the use cases where `datermine`, Should return an empty object?
+#### What are the use cases where `determine`, Should return an empty object?
 
 - E.g. in the different file type.
 - E.g. for invalid line.
