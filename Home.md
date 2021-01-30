@@ -98,7 +98,7 @@ call compe#source#vim_bridge#register('month', s:source)
 The most simple source can be created by the below example of codes.
 
 ```Lua
-local local Pattern = require'compe.pattern'
+local Pattern = require'compe.pattern'
 
 local Source = {}
 
