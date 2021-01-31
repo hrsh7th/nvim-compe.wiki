@@ -1,10 +1,11 @@
 # Creating a source
 
-With `nvim-compe`, creating a custom source is extremely easy and straight forward thanks to `compe#source#vim_bridge#register('source name', dict)` function. All you need to create your new custom source is a `dict` that defines three methods, namely:
+With `nvim-compe`, creating a custom source is extremely easy and straight forward thanks to `compe#register_source('source name', dict)` function. All you need to create your new custom source is a `dict` that defines three methods, namely:
 
 - `get_metadata`
 - `determine`
 - `complete`
+- `resolve` (optional)
 - `documentation` (optional)
 - `confirm` (optional)
 
@@ -48,9 +49,14 @@ The `complete` method should complete items and callback it.
 The `documentation` method should complete items and call the callback and give it an argument of a list or table.
 See [nvim_lsp source](https://github.com/hrsh7th/nvim-compe/blob/master/lua/compe_nvim_lsp/source.lua#86) or [snippets.nvim source](https://github.com/hrsh7th/nvim-compe/blob/master/lua/compe_snippets_nvim/init.lua#65) for examples.
 
+#### `resolve` (optional)
+
+The `resolve` method can be used to resolve the current selected item.
+It will useful to you callback all items as quickly and provide documentation for them later.
+
 #### `confirm` (optional)
 
-The `confirm` method gets executed when you confirm a completion item. Useful for snippets completion item.
+The `confirm` method gets executed when you confirm a completion item. Useful for snippets completion item and LSP expansion.
 See [vsnip source](https://github.com/hrsh7th/nvim-compe/blob/master/autoload/compe_vsnip/source.vim#55) or [snippets.nvim source](https://github.com/hrsh7th/nvim-compe/blob/master/lua/compe_snippets_nvim/init.lua#73) for examples.
 
 ### Examples
@@ -66,13 +72,7 @@ function! s:get_metadata(...) abort
 endfunction
 
 function! s:determine(context) abort
-  let l:keyword_pattern_offset = compe#pattern#get_keyword_pattern_offset(a:context)
-  if l:keyword_pattern_offset > 0
-    return {
-    \   'keyword_pattern_offset': l:keyword_pattern_offset
-    \ }
-  endif
-  return {}
+  return compe#helper#determine(a:context)
 endfunction
 
 function! s:complete(context) abort
@@ -111,7 +111,7 @@ function! s:documentation(args) abort
   }
 
   " will show the current selected item documentation
-  context.callback(doc[a:args.completed_item.word])
+  context.callback([doc[a:args.completed_item.word]])
 endfunction
 
 function Source.confirm(self, args)
@@ -127,7 +127,7 @@ let s:source = {
 \ }
 
 " Register your custom source.
-call compe#source#vim_bridge#register('month', s:source)
+call compe#register_source('month', s:source)
 ```
 
 
@@ -190,7 +190,7 @@ function Source.documentation(self, context)
   }
 
   -- will show the current selected item documentation
-  context.callback(doc[context.completed_item.word])
+  context.callback({ doc[context.completed_item.word] })
 end
 
 function Source.confirm(self, context)
@@ -198,7 +198,7 @@ function Source.confirm(self, context)
 end
 
 -- Register your custom source.
-compe:register_lua_source('month', Source)
+compe:register_source('month', Source)
 ```
 
 ### Examples:
