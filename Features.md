@@ -1,5 +1,3 @@
-# Features
-
 ## Auto Import 
 
 ![auto import](https://i.imgur.com/GJSKxWK.gif)
