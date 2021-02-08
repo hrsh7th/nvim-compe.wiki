@@ -206,6 +206,7 @@ compe:register_source('month', Source)
 - https://github.com/tami5/compe-conjure
 - https://github.com/tami5/vim-iced-compe
 - https://github.com/tamago324/compe-necosyntax
+- https://github.com/sblumentritt/cmake.vim
 
 ### Q/A
 
