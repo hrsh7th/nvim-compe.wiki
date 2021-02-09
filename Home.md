@@ -198,7 +198,7 @@ function Source.confirm(self, context)
 end
 
 -- Register your custom source.
-compe:register_source('month', Source)
+compe.register_source('month', Source)
 ```
 
 ### Examples:
